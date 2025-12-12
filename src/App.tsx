@@ -2,7 +2,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import Index from "./pages/Index";
 import Oferta from "./pages/Oferta";
 import ProBono from "./pages/ProBono";
@@ -15,12 +15,15 @@ const queryClient = new QueryClient();
 
 // Scroll to top on route change
 const ScrollToTop = () => {
-  const { pathname } = window.location;
-  
+  const { pathname } = useLocation();
+
   useEffect(() => {
-    window.scrollTo(0, 0);
+    window.scrollTo({
+      top: 0,
+      behavior: "instant" // użyj "smooth" jeśli chcesz płynny ruch
+    });
   }, [pathname]);
-  
+
   return null;
 };
 
